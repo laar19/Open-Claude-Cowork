@@ -1,0 +1,31 @@
+{
+  "name": "open-claude-cowork-launcher",
+  "version": "1.0.0",
+  "description": "Unified launcher for Claude-Cowork with LiteLLM proxy",
+  "main": "dist-electron/index.js",
+  "scripts": {
+    "dev": "bunx vite & bun run dev:electron",
+    "dev:react": "bunx vite",
+    "dev:electron": "bun run transpile:electron && cross-env NODE_ENV=development electron .",
+    "transpile:electron": "tsc --project src/main/tsconfig.json",
+    "build": "tsc -b && vite build",
+    "dist:linux": "bun run transpile:electron && bun run build && electron-builder --linux --x64"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "zustand": "^5.0.10",
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "cross-env": "^10.1.0",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.4.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  }
+}

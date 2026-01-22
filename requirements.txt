@@ -1,0 +1,10 @@
+# ============================================
+# Open Claude Cowork - Build Requirements
+# ============================================
+# Install with: pip install -r requirements.txt
+
+# PyInstaller for bundling LiteLLM
+pyinstaller>=6.0
+
+# Note: LiteLLM dependencies are installed automatically
+# during the build process via build_appimage.py
